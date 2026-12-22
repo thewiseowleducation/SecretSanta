@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Santa Data Encoder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .section h2 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            color: #555;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .output-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .output-section.show {
+            display: block;
+        }
+
+        .output-section h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            margin-top: 10px;
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #5568d3;
+        }
+
+        .copy-btn.copied {
+            background: #28a745;
+        }
+
+        .warning {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Secret Santa Data Encoder</h1>
+        <p class="subtitle">Encode your sensitive data for the Secret Santa reveal script</p>
+
+        <div class="warning">
+            ⚠️ <strong>Important:</strong> This encoding provides obfuscation, not true encryption. For maximum security, consider using a backend server for validation.
+        </div>
+
+        <div class="info">
+            ℹ️ <strong>How it works:</strong> This tool converts your sensitive data into Base64 encoded strings that are harder to read in the source code.
+        </div>
+
+        <form id="encoderForm">
+            <div class="section">
+                <h2>📧 Recipient Email</h2>
+                <div class="input-group">
+                    <label for="email">Allowed Email Address</label>
+                    <input type="email" id="email" placeholder="recipient@example.com" required>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🎁 Gift Card Details (3 Parts)</h2>
+                <div class="grid">
+                    <div class="input-group">
+                        <label for="part1">Part 1</label>
+                        <input type="text" id="part1" placeholder="AMZN" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="part2">Part 2</label>
+                        <input type="text" id="part2" placeholder="1234" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="part3">Part 3</label>
+                        <input type="text" id="part3" placeholder="5678" required>
+                    </div>
+                </div>
+                <div class="input-group" style="margin-top: 15px;">
+                    <label for="separator">Separator</label>
+                    <input type="text" id="separator" placeholder="-" value="-" required>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>💰 Gift Amount</h2>
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label for="currency">Currency Symbol</label>
+                        <input type="text" id="currency" placeholder="₹" value="₹" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="value">Amount Value</label>
+                        <input type="text" id="value" placeholder="500" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🔖 Reference ID</h2>
+                <div class="input-group">
+                    <label for="referenceId">Reference ID (for customer service)</label>
+                    <input type="text" id="referenceId" placeholder="6014881552293430" required>
+                </div>
+                <p style="color: #666; font-size: 13px; margin-top: 8px;">
+                    This will be displayed to help with customer service inquiries.
+                </p>
+            </div>
+
+            <button type="submit" class="btn">🔒 Generate Encoded Data</button>
+        </form>
+
+        <div class="output-section" id="outputSection">
+            <h3>✅ Encoded Data Generated!</h3>
+            <p style="color: #856404; margin-bottom: 15px;">
+                Copy the code below and replace the <code>_0x4a2b</code> array in your <code>script.js</code> file:
+            </p>
+            <div class="code-block" id="codeBlock">
+                <button class="copy-btn" onclick="copyCode()">Copy</button>
+                <pre id="generatedCode"></pre>
+            </div>
+            <p style="color: #856404; margin-top: 15px; font-size: 13px;">
+                📝 Replace lines 12-13 in script.js with the generated code.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('encoderForm');
+        const outputSection = document.getElementById('outputSection');
+        const generatedCode = document.getElementById('generatedCode');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            generateEncodedData();
+        });
+
+        function generateEncodedData() {
+            // Get input values
+            const email = document.getElementById('email').value.trim();
+            const part1 = document.getElementById('part1').value.trim();
+            const part2 = document.getElementById('part2').value.trim();
+            const part3 = document.getElementById('part3').value.trim();
+            const separator = document.getElementById('separator').value;
+            const currency = document.getElementById('currency').value;
+            const value = document.getElementById('value').value.trim();
+            const referenceId = document.getElementById('referenceId').value.trim();
+
+            // Encode to Base64
+            const encodedEmail = btoa(email);
+            const encodedPart1 = btoa(part1);
+            const encodedPart2 = btoa(part2);
+            const encodedPart3 = btoa(part3);
+            const encodedSeparator = btoa(separator);
+            const encodedValue = btoa(value);
+            const encodedReferenceId = btoa(referenceId);
+
+            // Generate the code
+            const code = `const _0x4a2b = ['${encodedEmail}', '${encodedPart1}', '${encodedPart2}', '${encodedPart3}', '${encodedSeparator}', '${currency}', '${encodedValue}', '${encodedReferenceId}'];
+const _0x3c9d = 42; // Security key (future use)`;
+
+            // Display the result
+            generatedCode.textContent = code;
+            outputSection.classList.add('show');
+
+            // Scroll to output
+            outputSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function copyCode() {
+            const code = generatedCode.textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.textContent = 'Copied!';
+                btn.classList.add('copied');
+                
+                setTimeout(() => {
+                    btn.textContent = 'Copy';
+                    btn.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                alert('Failed to copy: ' + err);
+            });
+        }
+
+        // Auto-focus on email field
+        document.getElementById('email').focus();
+    </script>
+</body>
+</html>
+

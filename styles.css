@@ -1,0 +1,1789 @@
+/* ========================================
+   PREMIUM MINIMALISTIC DESIGN
+   Modern, Clean, Elegant
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-green: #0d5c3d;
+    --primary-red: #c62828;
+    --text-primary: #1a1a1a;
+    --text-secondary: #666666;
+    --text-light: #999999;
+    --bg-white: #ffffff;
+    --bg-light: #f8f9fa;
+    --border-color: #e0e0e0;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.12);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8eff5 100%);
+    position: relative;
+    overflow-x: hidden;
+    padding: 20px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========================================
+   LOADING SCREEN
+   ======================================== */
+
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8eff5 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loading-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loading-content {
+    text-align: center;
+}
+
+.loading-gift {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 24px;
+    color: var(--primary-green);
+    animation: loadingBounce 1s ease-in-out infinite;
+}
+
+.loading-gift svg {
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes loadingBounce {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-20px) rotate(-10deg);
+    }
+    50% {
+        transform: translateY(0) rotate(0deg);
+    }
+    75% {
+        transform: translateY(-10px) rotate(10deg);
+    }
+}
+
+.loading-text {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    animation: loadingPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes loadingPulse {
+    0%, 100% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* ========================================
+   UNMUTE PROMPT (Auto-play workaround)
+   ======================================== */
+
+.unmute-prompt {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10001;
+    opacity: 0;
+    transition: opacity 0.3s ease-out;
+}
+
+.unmute-content {
+    text-align: center;
+    background: white;
+    padding: 48px 40px;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: popIn 0.4s ease-out;
+}
+
+.unmute-icon {
+    font-size: 4em;
+    margin-bottom: 24px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.unmute-content p {
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+    font-weight: 500;
+}
+
+.unmute-button {
+    padding: 14px 32px;
+    font-size: 1rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--primary-green) 0%, #0a4830 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(13, 92, 61, 0.3);
+}
+
+.unmute-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(13, 92, 61, 0.4);
+}
+
+.unmute-button:active {
+    transform: translateY(0);
+}
+
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ========================================
+   MUSIC TOGGLE BUTTON
+   ======================================== */
+
+.music-toggle {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+    animation: musicButtonSlideIn 0.6s ease-out 1.5s both;
+}
+
+@keyframes musicButtonSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.music-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    background: rgba(255, 255, 255, 1);
+}
+
+.music-toggle:active {
+    transform: translateY(0);
+}
+
+.music-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--primary-green);
+    transition: all 0.3s ease;
+}
+
+.music-toggle:hover .music-icon {
+    transform: scale(1.1);
+}
+
+.music-toggle.playing .music-icon {
+    animation: musicPulse 1s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.music-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+.music-toggle.muted .music-icon {
+    color: var(--text-light);
+}
+
+.music-toggle.muted .music-label {
+    color: var(--text-light);
+}
+
+/* Notification badge when music is available */
+.music-toggle::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+    background: var(--primary-red);
+    border-radius: 50%;
+    animation: notificationPulse 2s ease-in-out infinite;
+    opacity: 0;
+}
+
+.music-toggle.has-notification::before {
+    opacity: 1;
+}
+
+@keyframes notificationPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.3);
+        opacity: 0.7;
+    }
+}
+
+/* Music Arrow Indicator */
+.music-arrow-indicator {
+    position: fixed;
+    bottom: 95px;
+    right: 24px;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+    animation: arrowFadeIn 0.5s ease-out 1s forwards, arrowBounce 2s ease-in-out 1.5s infinite;
+    opacity: 0;
+}
+
+.music-arrow-indicator.hidden {
+    display: none;
+}
+
+.arrow-text {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+    white-space: nowrap;
+    animation: textPulse 2s ease-in-out infinite;
+}
+
+.arrow-icon {
+    width: 32px;
+    height: 32px;
+    color: #ff6b6b;
+    filter: drop-shadow(0 2px 4px rgba(255, 107, 107, 0.3));
+    transform-origin: center;
+}
+
+@keyframes arrowFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes arrowBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(8px);
+    }
+}
+
+@keyframes textPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+    }
+}
+
+/* ========================================
+   SUBTLE BACKGROUND DECORATION
+   ======================================== */
+
+.background-decoration {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.gradient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    animation: float 20s ease-in-out infinite;
+}
+
+.orb-1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--primary-green) 0%, transparent 70%);
+    top: -150px;
+    right: -150px;
+    animation-delay: 0s;
+}
+
+.orb-2 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--primary-red) 0%, transparent 70%);
+    bottom: -100px;
+    left: -100px;
+    animation-delay: 5s;
+}
+
+.orb-3 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, #d4af37 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: 10s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        transform: translate(30px, -30px) scale(1.1);
+    }
+    66% {
+        transform: translate(-20px, 20px) scale(0.9);
+    }
+}
+
+/* ========================================
+   ELEGANT SNOWFALL ANIMATION
+   ======================================== */
+
+.snowfall-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.snowflake {
+    position: absolute;
+    top: -10%;
+    color: rgba(255, 255, 255, 0.7);
+    animation: snowfall linear infinite;
+}
+
+.snowflake svg {
+    width: 100%;
+    height: 100%;
+    stroke: currentColor;
+    stroke-width: 0.5;
+    fill: none;
+}
+
+/* Individual snowflake styles with varied positions and timings */
+.snowflake:nth-child(1) { 
+    left: 5%; 
+    width: 16px; 
+    height: 16px;
+    animation-duration: 14s; 
+    animation-delay: 0s; 
+}
+
+.snowflake:nth-child(2) { 
+    left: 20%; 
+    width: 12px; 
+    height: 12px;
+    animation-duration: 16s; 
+    animation-delay: 2s; 
+}
+
+.snowflake:nth-child(3) { 
+    left: 35%; 
+    width: 20px; 
+    height: 20px;
+    animation-duration: 18s; 
+    animation-delay: 4s; 
+}
+
+.snowflake:nth-child(4) { 
+    left: 50%; 
+    width: 14px; 
+    height: 14px;
+    animation-duration: 15s; 
+    animation-delay: 1s; 
+}
+
+.snowflake:nth-child(5) { 
+    left: 65%; 
+    width: 18px; 
+    height: 18px;
+    animation-duration: 17s; 
+    animation-delay: 3s; 
+}
+
+.snowflake:nth-child(6) { 
+    left: 80%; 
+    width: 13px; 
+    height: 13px;
+    animation-duration: 19s; 
+    animation-delay: 0s; 
+}
+
+.snowflake:nth-child(7) { 
+    left: 15%; 
+    width: 15px; 
+    height: 15px;
+    animation-duration: 16s; 
+    animation-delay: 5s; 
+}
+
+.snowflake:nth-child(8) { 
+    left: 90%; 
+    width: 17px; 
+    height: 17px;
+    animation-duration: 14s; 
+    animation-delay: 2s; 
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    90% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   FLOATING CHRISTMAS ORNAMENTS
+   ======================================== */
+
+.ornaments-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.ornament {
+    position: absolute;
+    opacity: 0.2;
+    animation: floatOrnament ease-in-out infinite;
+}
+
+.ornament svg {
+    width: 100%;
+    height: 100%;
+}
+
+.ornament-1 {
+    width: 40px;
+    height: 40px;
+    top: 10%;
+    left: 10%;
+    color: var(--primary-red);
+    animation-duration: 12s;
+    animation-delay: 0s;
+}
+
+.ornament-2 {
+    width: 35px;
+    height: 35px;
+    top: 20%;
+    right: 15%;
+    color: var(--primary-green);
+    animation-duration: 14s;
+    animation-delay: 2s;
+}
+
+.ornament-3 {
+    width: 45px;
+    height: 45px;
+    bottom: 15%;
+    left: 20%;
+    color: #d4af37;
+    animation-duration: 16s;
+    animation-delay: 1s;
+}
+
+.ornament-4 {
+    width: 38px;
+    height: 38px;
+    bottom: 25%;
+    right: 10%;
+    color: var(--primary-red);
+    animation-duration: 13s;
+    animation-delay: 3s;
+}
+
+@keyframes floatOrnament {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(-5deg);
+    }
+    75% {
+        transform: translateY(-15px) rotate(3deg);
+    }
+}
+
+/* ========================================
+   TWINKLING STARS
+   ======================================== */
+
+.stars-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    animation: twinkle ease-in-out infinite;
+}
+
+.star svg {
+    width: 100%;
+    height: 100%;
+    color: #ffd700;
+    filter: drop-shadow(0 0 3px rgba(255, 215, 0, 0.5));
+}
+
+.star-1 {
+    width: 16px;
+    height: 16px;
+    top: 8%;
+    left: 25%;
+    animation-duration: 3s;
+    animation-delay: 0s;
+}
+
+.star-2 {
+    width: 14px;
+    height: 14px;
+    top: 15%;
+    right: 30%;
+    animation-duration: 4s;
+    animation-delay: 1s;
+}
+
+.star-3 {
+    width: 18px;
+    height: 18px;
+    top: 25%;
+    left: 70%;
+    animation-duration: 3.5s;
+    animation-delay: 2s;
+}
+
+.star-4 {
+    width: 12px;
+    height: 12px;
+    bottom: 20%;
+    left: 15%;
+    animation-duration: 4.5s;
+    animation-delay: 0.5s;
+}
+
+.star-5 {
+    width: 15px;
+    height: 15px;
+    bottom: 30%;
+    right: 25%;
+    animation-duration: 3.8s;
+    animation-delay: 1.5s;
+}
+
+.star-6 {
+    width: 13px;
+    height: 13px;
+    top: 40%;
+    left: 5%;
+    animation-duration: 4.2s;
+    animation-delay: 2.5s;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* ========================================
+   SANTA AND REINDEER FLYING ANIMATION
+   ======================================== */
+
+.santa-sleigh-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+    overflow: hidden;
+}
+
+.santa-sleigh {
+    position: absolute;
+    top: 15%;
+    right: -300px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 2.5rem;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    animation: flySanta 25s linear infinite;
+    animation-delay: 5s;
+}
+
+.reindeer {
+    animation: bobReindeer 0.5s ease-in-out infinite;
+}
+
+.sleigh-rope {
+    font-size: 1.5rem;
+    color: rgba(139, 69, 19, 0.6);
+    letter-spacing: -2px;
+}
+
+.santa {
+    animation: bobSanta 0.6s ease-in-out infinite;
+    animation-delay: 0.1s;
+}
+
+.sparkles {
+    display: flex;
+    gap: 4px;
+    margin-left: -20px;
+}
+
+.sparkle {
+    font-size: 1.2rem;
+    animation: twinkleSparkle 1s ease-in-out infinite;
+}
+
+.sparkle:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.sparkle:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.sparkle:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+/* Extra Santa sleighs created dynamically */
+.santa-sleigh-extra {
+    animation-duration: 22s !important;
+    opacity: 0.9;
+}
+
+/* Santa flying across the screen */
+@keyframes flySanta {
+    0% {
+        right: -300px;
+        opacity: 0;
+    }
+    5% {
+        opacity: 1;
+    }
+    50% {
+        right: 50%;
+    }
+    95% {
+        opacity: 1;
+    }
+    100% {
+        right: 110%;
+        opacity: 0;
+    }
+}
+
+/* Reindeer bobbing animation */
+@keyframes bobReindeer {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(-3deg);
+    }
+}
+
+/* Santa bobbing animation */
+@keyframes bobSanta {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Sparkle animation */
+@keyframes twinkleSparkle {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* ========================================
+   MAIN CONTAINER & CARD
+   ======================================== */
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    z-index: 10;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+    padding: 48px 40px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+}
+
+.card:hover {
+    box-shadow: 0 16px 64px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   CARD HEADER
+   ======================================== */
+
+.card-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.icon-wrapper {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-green) 0%, #0a4830 100%);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(13, 92, 61, 0.25);
+}
+
+.gift-svg {
+    width: 32px;
+    height: 32px;
+    color: white;
+}
+
+.title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    font-size: 0.938rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+/* ========================================
+   EMAIL INPUT SECTION
+   ======================================== */
+
+.card-body {
+    margin-bottom: 0;
+}
+
+.input-group {
+    margin-bottom: 24px;
+}
+
+.input-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+}
+
+.email-input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 0.938rem;
+    border: 1.5px solid var(--border-color);
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    transition: var(--transition);
+    outline: none;
+    background: var(--bg-white);
+    color: var(--text-primary);
+}
+
+.email-input::placeholder {
+    color: var(--text-light);
+}
+
+.email-input:hover {
+    border-color: #c0c0c0;
+}
+
+.email-input:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 3px rgba(13, 92, 61, 0.08);
+    background: var(--bg-white);
+}
+
+/* ========================================
+   REVEAL BUTTON
+   ======================================== */
+
+.reveal-button {
+    width: 100%;
+    padding: 14px 24px;
+    font-size: 0.938rem;
+    font-weight: 600;
+    background: var(--text-primary);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    letter-spacing: -0.01em;
+}
+
+.button-arrow {
+    width: 20px;
+    height: 20px;
+    transition: var(--transition);
+}
+
+.reveal-button:hover {
+    background: #000000;
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+.reveal-button:hover .button-arrow {
+    transform: translateX(4px);
+}
+
+.reveal-button:active {
+    transform: translateY(0);
+}
+
+.reveal-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   ERROR MESSAGE
+   ======================================== */
+
+.error-message {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 500;
+    font-size: 0.875rem;
+    animation: slideDown 0.3s ease-out;
+}
+
+.error-message.show {
+    background-color: #fff5f5;
+    color: var(--primary-red);
+    border: 1px solid #ffe0e0;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   GIFT REVEAL SECTION
+   ======================================== */
+
+.card-gift {
+    animation: revealGift 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes revealGift {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.success-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-green) 0%, #0a4830 100%);
+    border-radius: 50%;
+    box-shadow: 0 8px 24px rgba(13, 92, 61, 0.25);
+    animation: successPulse 0.6s ease-out;
+}
+
+@keyframes successPulse {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.success-icon svg {
+    width: 32px;
+    height: 32px;
+    color: white;
+}
+
+.celebration {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-align: center;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+}
+
+.celebration-subtitle {
+    text-align: center;
+    font-size: 0.938rem;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+}
+
+/* ========================================
+   GIFT CARD DETAILS
+   ======================================== */
+
+.gift-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-radius: 16px;
+    padding: 32px 28px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 24px;
+}
+
+.gift-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.gift-card-brand {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+
+.gift-card-logo {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+}
+
+.gift-card-logo svg {
+    width: 28px;
+    height: 28px;
+}
+
+.gift-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.info-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.info-value {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+    background: var(--bg-white);
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    letter-spacing: 0.02em;
+}
+
+.info-amount {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--primary-green);
+    font-family: 'Inter', sans-serif;
+}
+
+/* ========================================
+   GIFT FOOTER
+   ======================================== */
+
+.reference-info {
+    margin-top: 24px;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #fff9e6 0%, #fff3d6 100%);
+    border-radius: 12px;
+    border: 1px solid #ffd580;
+}
+
+.reference-text {
+    font-size: 0.875rem;
+    color: #7a5a00;
+    line-height: 1.7;
+    margin: 0;
+    text-align: left;
+    display: block;
+}
+
+.reference-text svg {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    vertical-align: text-bottom;
+    margin-right: 6px;
+    color: #ff9800;
+    flex-shrink: 0;
+}
+
+.reference-text strong {
+    color: #b37400;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+.gift-footer {
+    text-align: center;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+}
+
+.gift-footer p {
+    font-size: 0.938rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 640px) {
+    .card {
+        padding: 40px 28px;
+    }
+
+    .title {
+        font-size: 1.75rem;
+    }
+
+    .subtitle {
+        font-size: 0.875rem;
+    }
+
+    .celebration {
+        font-size: 1.5rem;
+    }
+
+    .icon-wrapper {
+        width: 56px;
+        height: 56px;
+    }
+
+    .gift-svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .gift-card {
+        padding: 24px 20px;
+    }
+
+    .info-value {
+        font-size: 1rem;
+    }
+
+    .info-amount {
+        font-size: 1.5rem;
+    }
+
+    .reference-info {
+        padding: 14px 16px;
+    }
+
+    .reference-text {
+        font-size: 0.813rem;
+        line-height: 1.6;
+    }
+
+    .reference-text strong {
+        display: inline;
+    }
+
+    /* Reduce Christmas animations on mobile for better performance */
+    .snowflake {
+        opacity: 0.5;
+    }
+
+    .snowflake:nth-child(n+7) {
+        display: none;
+    }
+
+    .ornament {
+        opacity: 0.15;
+    }
+
+    .star:nth-child(n+5) {
+        display: none;
+    }
+
+    .gradient-orb {
+        opacity: 0.1;
+    }
+
+    /* Santa and reindeer - smaller on mobile */
+    .santa-sleigh {
+        font-size: 1.8rem;
+        animation-duration: 20s;
+    }
+
+    .sleigh-rope {
+        font-size: 1.2rem;
+    }
+
+    .sparkles {
+        display: none;
+    }
+
+    /* Disable intensive animations on mobile */
+    .cursor-particle,
+    .floating-particle {
+        display: none;
+    }
+
+    .card {
+        transform: none !important;
+    }
+
+    .card:hover {
+        transform: none !important;
+    }
+
+    /* Music toggle responsive */
+    .music-toggle {
+        bottom: 16px;
+        right: 16px;
+        padding: 10px 16px;
+    }
+
+    .music-label {
+        font-size: 0.8125rem;
+    }
+
+    .music-icon {
+        width: 18px;
+        height: 18px;
+    }
+
+    /* Arrow indicator responsive */
+    .music-arrow-indicator {
+        bottom: 75px;
+        right: 16px;
+    }
+
+    .arrow-text {
+        font-size: 0.75rem;
+        padding: 6px 12px;
+    }
+
+    .arrow-icon {
+        width: 26px;
+        height: 26px;
+    }
+
+    /* Unmute prompt responsive */
+    .unmute-content {
+        padding: 36px 28px;
+        margin: 20px;
+        max-width: 90%;
+    }
+
+    .unmute-icon {
+        font-size: 3em;
+        margin-bottom: 20px;
+    }
+
+    .unmute-content p {
+        font-size: 1.125rem;
+        margin-bottom: 20px;
+    }
+
+    .unmute-button {
+        padding: 12px 28px;
+        font-size: 0.938rem;
+    }
+}
+
+@media (max-width: 400px) {
+    body {
+        padding: 16px;
+    }
+
+    .card {
+        padding: 32px 24px;
+        border-radius: 20px;
+    }
+
+    .title {
+        font-size: 1.5rem;
+    }
+
+    .gift-card {
+        padding: 20px 16px;
+    }
+}
+
+/* ========================================
+   INTERACTIVE ANIMATIONS
+   ======================================== */
+
+/* Cursor particle trail */
+.cursor-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 20px;
+    animation: particleFloat 1s ease-out forwards;
+}
+
+@keyframes particleFloat {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--random-x, -20px), -50px) scale(0.5) rotate(180deg);
+    }
+}
+
+/* Click ripple effect */
+.click-ripple {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(13, 92, 61, 0.3) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    animation: rippleExpand 0.6s ease-out forwards;
+}
+
+@keyframes rippleExpand {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(20);
+        opacity: 0;
+    }
+}
+
+/* Floating particles around card */
+.floating-particle {
+    position: absolute;
+    pointer-events: none;
+    font-size: 16px;
+    opacity: 0;
+    animation: floatParticle linear infinite;
+}
+
+@keyframes floatParticle {
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg);
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100px) rotate(360deg);
+    }
+}
+
+/* Shake animation for ornaments */
+@keyframes shake {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+        transform: translate(-5px, 0) rotate(-5deg);
+    }
+    50% {
+        transform: translate(5px, 0) rotate(5deg);
+    }
+    75% {
+        transform: translate(-3px, 0) rotate(-3deg);
+    }
+}
+
+/* Smooth transitions for parallax elements */
+.ornament,
+.star {
+    transition: transform 0.3s ease-out;
+}
+
+.snowflake {
+    transition: transform 0.2s ease-out;
+    pointer-events: auto;
+}
+
+/* Snowflake burst effect */
+.snowflake-burst {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 16px;
+    animation: burstOut 0.8s ease-out forwards;
+}
+
+@keyframes burstOut {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--burst-x)), calc(-50% + var(--burst-y))) scale(0.3);
+    }
+}
+
+/* Confetti celebration effect */
+.confetti {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 20px;
+    animation: confettiExplode 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes confettiExplode {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(0deg) scale(0);
+    }
+    20% {
+        opacity: 1;
+        transform: translate(calc(-50% + var(--confetti-x) * 0.3), calc(-50% + var(--confetti-y) * 0.3)) rotate(calc(var(--confetti-rotation) * 0.3)) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--confetti-x)), calc(-50% + var(--confetti-y) + 300px)) rotate(var(--confetti-rotation)) scale(0.5);
+    }
+}
+
+/* Enhanced button animations */
+.reveal-button {
+    position: relative;
+    overflow: hidden;
+}
+
+.reveal-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.reveal-button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.reveal-button span {
+    position: relative;
+    z-index: 1;
+}
+
+.button-arrow {
+    position: relative;
+    z-index: 1;
+}
+
+/* Input focus glow effect */
+.email-input:focus {
+    animation: inputGlow 2s ease-in-out infinite;
+}
+
+@keyframes inputGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 3px rgba(13, 92, 61, 0.08);
+    }
+    50% {
+        box-shadow: 0 0 0 3px rgba(13, 92, 61, 0.15), 0 0 20px rgba(13, 92, 61, 0.1);
+    }
+}
+
+/* Card entrance with bounce */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(50px) scale(0.95);
+    }
+    60% {
+        transform: translateY(-10px) scale(1.02);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Gift card reveal with flip */
+.gift-card {
+    animation: cardFlipIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes cardFlipIn {
+    0% {
+        opacity: 0;
+        transform: perspective(1000px) rotateY(-90deg);
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 1;
+        transform: perspective(1000px) rotateY(0deg);
+    }
+}
+
+/* Success icon pulse */
+.success-icon {
+    animation: successPulse 0.6s ease-out, successGlow 2s ease-in-out infinite 0.6s;
+}
+
+@keyframes successGlow {
+    0%, 100% {
+        box-shadow: 0 8px 24px rgba(13, 92, 61, 0.25);
+    }
+    50% {
+        box-shadow: 0 8px 32px rgba(13, 92, 61, 0.4), 0 0 40px rgba(13, 92, 61, 0.2);
+    }
+}
+
+/* Animated gift values */
+.info-value {
+    animation: valueSlideIn 0.5s ease-out forwards;
+}
+
+.info-value:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.info-value:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+@keyframes valueSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Hover effect on gift card */
+.gift-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+}
+
+/* Icon wrapper pulse on hover */
+.icon-wrapper {
+    transition: all 0.3s ease;
+}
+
+.icon-wrapper:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 12px 32px rgba(13, 92, 61, 0.35);
+}
+
+/* Ornament glow on hover */
+.ornament:hover {
+    opacity: 0.5 !important;
+    filter: drop-shadow(0 0 10px currentColor);
+    transition: all 0.3s ease;
+}
+
+/* Star sparkle enhancement */
+.star:hover {
+    transform: scale(1.5) rotate(45deg) !important;
+    transition: all 0.3s ease;
+}
+
+/* Background gradient animation */
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8eff5 100%);
+    animation: backgroundShift 15s ease-in-out infinite;
+}
+
+@keyframes backgroundShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Enhanced gradient orbs animation */
+.gradient-orb {
+    animation: float 20s ease-in-out infinite, orbPulse 8s ease-in-out infinite;
+}
+
+@keyframes orbPulse {
+    0%, 100% {
+        opacity: 0.15;
+    }
+    50% {
+        opacity: 0.25;
+    }
+}
+
+/* ========================================
+   PRINT STYLES (for gift card)
+   ======================================== */
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #e0e0e0;
+    }
+
+    .background-decoration,
+    .snowfall-container,
+    .ornaments-container,
+    .stars-container,
+    .floating-particle,
+    .cursor-particle,
+    .click-ripple {
+        display: none;
+    }
+}

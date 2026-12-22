@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Santa Gift</title>
+    
+    <!-- Google Fonts for elegant typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Subtle background decoration -->
+    <div class="background-decoration">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Elegant snowfall animation -->
+    <div class="snowfall-container" aria-hidden="true">
+        <div class="snowflake">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L12 22M12 2L8 6M12 2L16 6M12 22L8 18M12 22L16 18M2 12L22 12M2 12L6 8M2 12L6 16M22 12L18 8M22 12L18 16M6 6L18 18M6 6L8 8M18 18L16 16M18 6L6 18M18 6L16 8M6 18L8 16"/>
+            </svg>
+        </div>
+        <div class="snowflake">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L12 22M12 2L8 6M12 2L16 6M12 22L8 18M12 22L16 18M2 12L22 12M2 12L6 8M2 12L6 16M22 12L18 8M22 12L18 16M6 6L18 18M6 6L8 8M18 18L16 16M18 6L6 18M18 6L16 8M6 18L8 16"/>
+            </svg>
+        </div>
+        <div class="snowflake">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L12 22M12 2L8 6M12 2L16 6M12 22L8 18M12 22L16 18M2 12L22 12M2 12L6 8M2 12L6 16M22 12L18 8M22 12L18 16M6 6L18 18M6 6L8 8M18 18L16 16M18 6L6 18M18 6L16 8M6 18L8 16"/>
+            </svg>
+        </div>
+        <div class="snowflake">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L12 22M12 2L8 6M12 2L16 6M12 22L8 18M12 22L16 18M2 12L22 12M2 12L6 8M2 12L6 16M22 12L18 8M22 12L18 16M6 6L18 18M6 6L8 8M18 18L16 16M18 6L6 18M18 6L16 8M6 18L8 16"/>
+            </svg>
+        </div>
+        <div class="snowflake">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L12 22M12 2L8 6M12 2L16 6M12 22L8 18M12 22L16 18M2 12L22 12M2 12L6 8M2 12L6 16M22 12L18 8M22 12L18 16M6 6L18 18M6 6L8 8M18 18L16 16M18 6L6 18M18 6L16 8M6 18L8 16"/>
+            </svg>
+        </div>
+        <div class="snowflake">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L12 22M12 2L8 6M12 2L16 6M12 22L8 18M12 22L16 18M2 12L22 12M2 12L6 8M2 12L6 16M22 12L18 8M22 12L18 16M6 6L18 18M6 6L8 8M18 18L16 16M18 6L6 18M18 6L16 8M6 18L8 16"/>
+            </svg>
+        </div>
+        <div class="snowflake">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L12 22M12 2L8 6M12 2L16 6M12 22L8 18M12 22L16 18M2 12L22 12M2 12L6 8M2 12L6 16M22 12L18 8M22 12L18 16M6 6L18 18M6 6L8 8M18 18L16 16M18 6L6 18M18 6L16 8M6 18L8 16"/>
+            </svg>
+        </div>
+        <div class="snowflake">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L12 22M12 2L8 6M12 2L16 6M12 22L8 18M12 22L16 18M2 12L22 12M2 12L6 8M2 12L6 16M22 12L18 8M22 12L18 16M6 6L18 18M6 6L8 8M18 18L16 16M18 6L6 18M18 6L16 8M6 18L8 16"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Floating Christmas ornaments -->
+    <div class="ornaments-container" aria-hidden="true">
+        <div class="ornament ornament-1">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="14" r="7"/>
+                <rect x="10" y="4" width="4" height="4" rx="1"/>
+                <path d="M12 7V10" stroke="white" stroke-width="1"/>
+            </svg>
+        </div>
+        <div class="ornament ornament-2">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="14" r="7"/>
+                <rect x="10" y="4" width="4" height="4" rx="1"/>
+                <path d="M12 7V10" stroke="white" stroke-width="1"/>
+            </svg>
+        </div>
+        <div class="ornament ornament-3">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="14" r="7"/>
+                <rect x="10" y="4" width="4" height="4" rx="1"/>
+                <path d="M12 7V10" stroke="white" stroke-width="1"/>
+            </svg>
+        </div>
+        <div class="ornament ornament-4">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="14" r="7"/>
+                <rect x="10" y="4" width="4" height="4" rx="1"/>
+                <path d="M12 7V10" stroke="white" stroke-width="1"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Floating stars -->
+    <div class="stars-container" aria-hidden="true">
+        <div class="star star-1">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.09 8.26L20 9.27L15.55 13.97L16.91 20L12 16.9L7.09 20L8.45 13.97L4 9.27L9.91 8.26L12 2Z"/>
+            </svg>
+        </div>
+        <div class="star star-2">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.09 8.26L20 9.27L15.55 13.97L16.91 20L12 16.9L7.09 20L8.45 13.97L4 9.27L9.91 8.26L12 2Z"/>
+            </svg>
+        </div>
+        <div class="star star-3">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.09 8.26L20 9.27L15.55 13.97L16.91 20L12 16.9L7.09 20L8.45 13.97L4 9.27L9.91 8.26L12 2Z"/>
+            </svg>
+        </div>
+        <div class="star star-4">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.09 8.26L20 9.27L15.55 13.97L16.91 20L12 16.9L7.09 20L8.45 13.97L4 9.27L9.91 8.26L12 2Z"/>
+            </svg>
+        </div>
+        <div class="star star-5">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.09 8.26L20 9.27L15.55 13.97L16.91 20L12 16.9L7.09 20L8.45 13.97L4 9.27L9.91 8.26L12 2Z"/>
+            </svg>
+        </div>
+        <div class="star star-6">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.09 8.26L20 9.27L15.55 13.97L16.91 20L12 16.9L7.09 20L8.45 13.97L4 9.27L9.91 8.26L12 2Z"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Santa and Reindeer Flying Animation -->
+    <div class="santa-sleigh-container" aria-hidden="true">
+        <div class="santa-sleigh">
+            <div class="reindeer">🦌</div>
+            <div class="sleigh-rope">～～～</div>
+            <div class="santa">🛷🎅</div>
+            <div class="sparkles">
+                <span class="sparkle">✨</span>
+                <span class="sparkle">✨</span>
+                <span class="sparkle">✨</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main content card -->
+    <div class="container">
+        <div class="card">
+            <!-- Header section -->
+            <div class="card-header">
+                <div class="icon-wrapper">
+                    <svg class="gift-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 12V22H4V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M22 7H2V12H22V7Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 22V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 7H7.5C6.83696 7 6.20107 6.73661 5.73223 6.26777C5.26339 5.79893 5 5.16304 5 4.5C5 3.83696 5.26339 3.20107 5.73223 2.73223C6.20107 2.26339 6.83696 2 7.5 2C11 2 12 7 12 7Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 7H16.5C17.163 7 17.7989 6.73661 18.2678 6.26777C18.7366 5.79893 19 5.16304 19 4.5C19 3.83696 18.7366 3.20107 18.2678 2.73223C17.7989 2.26339 17.163 2 16.5 2C13 2 12 7 12 7Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h1 class="title">PBR - Secret Santa</h1>
+                <p class="subtitle">Enter your official email to reveal your gift</p>
+            </div>
+
+            <!-- Email validation form -->
+            <div class="card-body" id="emailSection">
+                <div class="input-group">
+                    <label for="emailInput" class="input-label">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="emailInput" 
+                        class="email-input" 
+                        placeholder="your.email@company.com"
+                        autocomplete="email"
+                    >
+                </div>
+                <button id="revealBtn" class="reveal-button">
+                    <span>Reveal My Gift</span>
+                    <svg class="button-arrow" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div id="errorMessage" class="error-message"></div>
+            </div>
+
+            <!-- Gift reveal section (hidden by default) -->
+            <div class="card-gift" id="giftSection" style="display: none;">
+                <div class="success-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 11.08V12C21.9988 14.1564 21.3005 16.2547 20.0093 17.9818C18.7182 19.7088 16.9033 20.9725 14.8354 21.5839C12.7674 22.1953 10.5573 22.1219 8.53447 21.3746C6.51168 20.6273 4.78465 19.2461 3.61096 17.4371C2.43727 15.628 1.87979 13.4881 2.02168 11.3363C2.16356 9.18455 2.99721 7.13631 4.39828 5.49706C5.79935 3.85781 7.69279 2.71537 9.79619 2.24013C11.8996 1.7649 14.1003 1.98232 16.07 2.85999" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M22 4L12 14.01L9 11.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h2 class="celebration">Your Gift Awaits</h2>
+                <p class="celebration-subtitle">Here's your Amazon Pay Gift Card</p>
+                
+                <div class="gift-details">
+                    <div class="gift-card">
+                        <div class="gift-card-header">
+                            <span class="gift-card-brand">Amazon Pay</span>
+                            <span class="gift-card-logo">
+                                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M.045 18.02c.006-.142.048-.173.15-.114 4.93 2.868 10.298 4.31 16.11 4.31 3.82 0 8.01-1.119 12.574-3.357.203-.102.376-.03.376.163v.457c0 .142-.091.304-.284.427-4.387 2.868-8.864 4.302-13.43 4.302-5.395 0-10.124-1.341-14.186-4.023-.142-.091-.305-.315-.31-.549v-.616zm14.5-4.548c-1.433 0-2.587-.376-3.463-1.128-.875-.752-1.312-1.748-1.312-2.988 0-1.159.417-2.103 1.25-2.832.834-.73 1.94-1.095 3.32-1.095 1.35 0 2.69.315 4.02.946v-.56c0-.834-.213-1.443-.64-1.829-.426-.386-1.098-.579-2.015-.579-1.22 0-2.283.396-3.188 1.189-.102.081-.213.112-.335.092-.122-.02-.213-.102-.274-.244l-.346-.874c-.061-.142-.03-.284.092-.427.998-.935 2.354-1.403 4.067-1.403 1.555 0 2.73.376 3.524 1.128.794.752 1.191 1.87 1.191 3.356v6.146c0 .142-.071.213-.213.213h-1.494c-.122 0-.193-.071-.213-.213v-.814c-.754.855-1.819 1.282-3.198 1.282zm.488-1.555c1.077 0 1.931-.325 2.563-.976.631-.65.947-1.463.947-2.44v-.59c-1.108-.529-2.207-.794-3.295-.794-.957 0-1.697.213-2.217.641-.52.427-.781 1.018-.781 1.773 0 .692.213 1.24.641 1.646.427.406 1.007.609 1.74.609z"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="gift-info">
+                            <div class="info-item">
+                                <span class="info-label">Card Number</span>
+                                <span class="info-value" id="giftCode"></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Balance</span>
+                                <span class="info-value info-amount" id="giftAmount"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="reference-info">
+                        <p class="reference-text">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>If you experience any issues using your gift card, you can reference your gift card by providing the Reference ID <strong id="referenceId"></strong> to customer service.
+                        </p>
+                    </div>
+                    <div class="gift-footer">
+                        <p>Merry Christmas! Enjoy your gift 🎄</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-gift">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 12V22H4V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M22 7H2V12H22V7Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 22V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 7H7.5C6.83696 7 6.20107 6.73661 5.73223 6.26777C5.26339 5.79893 5 5.16304 5 4.5C5 3.83696 5.26339 3.20107 5.73223 2.73223C6.20107 2.26339 6.83696 2 7.5 2C11 2 12 7 12 7Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 7H16.5C17.163 7 17.7989 6.73661 18.2678 6.26777C18.7366 5.79893 19 5.16304 19 4.5C19 3.83696 18.7366 3.20107 18.2678 2.73223C17.7989 2.26339 17.163 2 16.5 2C13 2 12 7 12 7Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <p class="loading-text">Preparing your gift...</p>
+        </div>
+    </div>
+
+    <!-- Background Music -->
+    <!-- Start muted to bypass browser auto-play restrictions, then unmute -->
+    <audio id="backgroundMusic" loop autoplay muted preload="auto">
+        <!-- 
+            IMPORTANT: For best results, add your own Jingle Bells audio file!
+            
+            Steps:
+            1. Download a Jingle Bells MP3 file
+            2. Rename it to "jingle-bells.mp3"
+            3. Place it in the same directory as this HTML file
+            
+            The browser will try these sources in order:
+            - First: Local file "jingle-bells.mp3" (recommended)
+            - Second: External CDN (fallback)
+            
+            See AUDIO_SETUP.md for detailed instructions.
+        -->
+        <source src="jingle-bells.mp3" type="audio/mpeg">
+        <source src="https://www.bensound.com/bensound-music/bensound-jinglebells.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Unmute Prompt (shown if audio starts muted) -->
+    <div id="unmutePrompt" class="unmute-prompt" style="display: none;">
+        <div class="unmute-content">
+            <div class="unmute-icon">🔊</div>
+            <p>Click to enable sound</p>
+            <button id="unmuteButton" class="unmute-button">Enable Audio</button>
+        </div>
+    </div>
+
+    <!-- Music Toggle Button -->
+    <!-- 
+        Music auto-plays on page load. If browser blocks auto-play,
+        a notification badge will appear and users can click to start manually.
+    -->
+    <button id="musicToggle" class="music-toggle" title="Toggle Music">
+        <svg class="music-icon music-on" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 18V5L21 3V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="2"/>
+            <circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <svg class="music-icon music-off" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+            <path d="M9 18V5L21 3V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="2"/>
+            <circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="2"/>
+            <line x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="music-label">Jingle Bells</span>
+    </button>
+
+    <!-- Arrow indicator pointing to music button -->
+    <div class="music-arrow-indicator" id="musicArrowIndicator">
+        <div class="arrow-text">🎵 Click here to play music!</div>
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 5V19M12 19L19 12M12 19L5 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
